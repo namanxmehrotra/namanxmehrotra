@@ -54,12 +54,12 @@ RED = {NIGHT: "#17070A", DEEP: "#6B1019", BLUE: "#E8283C", SKY: "#FF9298", PALE:
 
 
 def save(folder, name, draw):
-    """Writes light/dark x wide/narrow versions."""
-    for narrow in (False, True):
-        s = draw(narrow)
-        red = s
-        for a, b in RED.items():
-            red = red.replace(a, b)
-        n = "-narrow" if narrow else ""
-        (folder / f"{name}{n}-light.svg").write_text(s, encoding="utf-8")
-        (folder / f"{name}{n}-dark.svg").write_text(red, encoding="utf-8")
+    """Writes name-light.svg and name-dark.svg for wide screens, and one name-narrow.svg that holds both colours."""
+    s = red = draw(False)
+    for a, b in RED.items():
+        red = red.replace(a, b)
+    (folder / f"{name}-light.svg").write_text(s, encoding="utf-8")
+    (folder / f"{name}-dark.svg").write_text(red, encoding="utf-8")
+    css = "".join(f'[fill="{a}"]{{fill:{b}}}[stroke="{a}"]{{stroke:{b}}}' for a, b in RED.items())
+    s = draw(True).replace("</style>", "@media (prefers-color-scheme:dark){" + css + "}</style>", 1)
+    (folder / f"{name}-narrow.svg").write_text(s, encoding="utf-8")

@@ -336,88 +336,27 @@ def timeline(n):
     return svg(w, h, b, lab.replace("&", "and"))
 
 
-def go(x, y, label, ink, size=19):
-    """Link line with a nudging arrow."""
-    return (t(x, y, label, size, ink, "b") + f'<g class="ar"><path d="M{x+sum(.28 if c in "ilt " else .56 for c in label)*size+12:.0f} {y-6}h22m-9-9l9 9-9 9" fill="none" stroke="{ink}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>')
+PROJECTS = [("clientlix", "Clientlix", "Billing, built on ClientFence and FOSSBilling"),
+            ("nakhra", "Nakhra Swag", "My casual-wear store, plus a Flutter app"),
+            ("portfolio", "Portfolio", "My site, built to work like a desktop")]
 
 
-ARROW = ".ar{animation:ar 1.8s ease-in-out infinite}@keyframes ar{50%{transform:translateX(6px)}}"
-
-
-def clientlix(n):
-    """Project card: an invoice that fills in and gets stamped."""
-    w, h = (420, 536) if n else (840, 300)
-    css = (f"<style>{ARROW}.ln{{transform-box:fill-box;transform-origin:left;animation:ln 8s ease-out infinite backwards}}@keyframes ln{{0%{{transform:scaleX(0)}}8%,95%{{transform:none}}100%{{transform:scaleX(0)}}}}"
-           ".st{transform-box:fill-box;transform-origin:center;transform:rotate(-12deg);animation:st 8s ease-in infinite}@keyframes st{0%,40%{opacity:0;transform:rotate(-12deg) scale(2)}44%,95%{opacity:1;transform:rotate(-12deg)}100%{opacity:0;transform:rotate(-12deg)}}</style>")
-    bar = lambda x, y, wd, c, i, hh=9: f'<rect class="ln" style="animation-delay:{i*.22:.2f}s" x="{x}" y="{y}" width="{wd}" height="{hh}" rx="{hh/2}" fill="{c}"/>'
-    inv = f'<rect x="10" y="12" width="250" height="300" rx="10" fill="{NIGHT}" opacity=".45"/><rect width="250" height="300" rx="10" fill="#FFFFFF"/><rect width="250" height="10" fill="{BLUE}"/>'
-    inv += t(22, 44, "Tax invoice", 21, NIGHT, "b") + bar(168, 32, 60, SKY, 0)
-    for i, wd in enumerate((96, 122, 80)):
-        inv += bar(22, 68 + i * 26, wd, SKY, i + 1) + bar(184, 68 + i * 26, 44, NIGHT, i + 1.5)
-    inv += f'<path d="M22 146h206" stroke="{SKY}" stroke-width="2" stroke-dasharray="3 5"/>'
-    for i, tax in enumerate(("CGST", "SGST")):
-        inv += t(22, 172 + i * 25, tax, 16, DEEP) + bar(184, 162 + i * 25, 44, SKY, i + 5)
-    inv += t(22, 228, "Total", 19, NIGHT, "b") + bar(166, 216, 62, BLUE, 7.5, 13)
-    stamp = f'<g class="st"><rect x="66" y="112" width="122" height="52" rx="8" fill="#FFFFFF" stroke="{LAMP}" stroke-width="5"/>' + t(127, 149, "PAID", 32, "#B97A00", "b", "middle") + "</g>"
-    clip = f'<clipPath id="c"><rect width="{w}" height="{h}" rx="14"/></clipPath>'
-    pos = "translate(84 26) scale(.98)" if n else "translate(550 30) scale(1)"
-    b = f'{clip}{css}<g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="{DEEP}"/><g transform="{pos}">{inv}{stamp}</g>'
-    x = 24 if n else 34
-    if n:
-        b += f'<rect y="272" width="{w}" height="{h-272}" fill="{DEEP}"/>'
-    y = 316 if n else 68
-    b += t(x, y, "Clientlix", 34 if n else 42, "#FFFFFF", "b") + t(x, y + 30, "Billing and client management for Medialix", 18 if n else 21, PALE)
-    chips = ["GST invoicing", "Signed updates", "Session protection", "Audit log"]
-    cx, cy = x, y + 50
-    for c in chips:
-        fs = 15 if n else 17; cw = round(len(c) * fs * .53 + 24)
-        if cx + cw > (w - 20 if n else 520):
-            cx, cy = x, cy + 38
-        b += f'<rect x="{cx}" y="{cy}" width="{cw}" height="30" rx="8" fill="{BLUE}"/>' + t(cx + cw / 2, cy + 21, c, fs, "#FFFFFF", "", "middle")
-        cx += cw + 8
-    b += t(x, cy + 58, "PHP, built on ClientFence and FOSSBilling", 15.5 if n else 17, PALE)
-    b += go(x, h - 26, "See the code", "#FFFFFF", 20)
-    return svg(w, h, b + "</g>", "Clientlix: billing and client management for Medialix, in PHP. Built on the open-source ClientFence and FOSSBilling, with GST invoicing, signed updates, session protection and an audit log added.")
-
-
-def card(title, lines, link, bg, soft, art, css):
-    """Half-width project card, 412 x 400."""
-    b = (f'<clipPath id="c"><rect width="412" height="400" rx="14"/></clipPath><style>{ARROW}{css}</style><g clip-path="url(#c)"><rect width="412" height="400" fill="{bg}"/>{art}'
-         + t(26, 272, title, 34, "#FFFFFF", "b") + "".join(t(26, 302 + i * 25, q, 18.5, soft) for i, q in enumerate(lines)) + go(26, 374, link, "#FFFFFF", 19) + "</g>")
-    return svg(412, 400, b, f"{title}: {' '.join(lines)}")
-
-
-def nakhra(_):
-    """T-shirts swaying on a rail."""
-    art = f'<rect width="412" height="222" fill="{DEEP}"/><path d="M0 34h412" stroke="{PALE}" stroke-width="7"/>'
-    tee = "M-22 40l-26 17 11 21 12-6v62h50V72l12 6 11-21-26-17c-7 13-37 13-44 0z"
-    prints = [f'<circle cy="90" r="13" fill="{NIGHT}"/>', f'<path d="M-16 96l8-18 8 18 8-18 8 18" fill="none" stroke="{LAMP}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
-              f'<path d="M-15 80h30M-15 91h30M-15 102h30" stroke="{BLUE}" stroke-width="5" stroke-linecap="round"/>', f'<path d="M0 76l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" fill="{LAMP}"/>']
-    for i, (c, pr) in enumerate(zip((LAMP, BLUE, "#FFFFFF", NIGHT), prints)):
-        art += (f'<g transform="translate({58+i*99} 34) scale(1.12)"><g class="sw" style="animation-delay:{-i*.7}s"><path d="M0 0c0-9 9-6 7 1s-7 6-7 14l-24 26M0 15l24 26" fill="none" stroke="{SKY}" stroke-width="3.5" stroke-linecap="round"/>'
-                f'<path d="{tee}" fill="{c}"/>{pr}</g></g>')
-    return card("Nakhra Swag", ["My casual-wear brand: a WooCommerce", "store, plus a Flutter app"], "Visit the store", BLUE, "#FFFFFF", art,
-                ".sw{transform-origin:0 0;animation:sw 4.2s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}")
-
-
-def portfolio(_):
-    """A little desktop where windows open one after another."""
-    win = lambda i, x, y, w, h, body: (f'<g class="wn" style="animation-delay:{i*.7}s"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#FFFFFF"/><path d="M{x} {y+20}v-12a8 8 0 0 1 8-8h{w-16}a8 8 0 0 1 8 8v12z" fill="{NIGHT}"/>'
-                                       f'<path d="M{x+w-17} {y+6}l8 8m0-8l-8 8" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/>{body}</g>')
-    art = f'<rect width="412" height="222" fill="{SKY}"/><circle cx="330" cy="250" r="170" fill="{BLUE}" opacity=".45"/><circle cx="360" cy="270" r="130" fill="{BLUE}" opacity=".6"/>'
-    for i, c in enumerate((LAMP, "#FFFFFF", DEEP)):
-        art += f'<rect x="20" y="{20+i*52}" width="30" height="26" rx="6" fill="{c}"/><rect x="18" y="{51+i*52}" width="34" height="5" rx="2.5" fill="{NIGHT}" opacity=".55"/>'
-    art += win(0, 78, 22, 172, 118, "".join(f'<rect x="{92+k%3*50}" y="{54+k//3*40}" width="40" height="30" rx="5" fill="{c}"/>' for k, c in enumerate((BLUE, SKY, LAMP, PALE, BLUE, DEEP))))
-    art += win(1, 212, 62, 176, 106, f'<circle cx="242" cy="118" r="18" fill="{BLUE}"/><path d="M274 102h92M274 118h72M274 134h84" stroke="{SKY}" stroke-width="7" stroke-linecap="round"/>')
-    art += f'<rect y="222" width="412" height="178" fill="{DEEP}"/><rect y="188" width="412" height="34" fill="{NIGHT}"/><g class="bt"><circle cx="150" cy="205" r="11" fill="{LAMP}"/></g>' + "".join(f'<rect x="{174+i*30}" y="195" width="20" height="20" rx="5" fill="{c}"/>' for i, c in enumerate((BLUE, SKY, PALE, BLUE)))
-    art += f'<rect x="352" y="201" width="42" height="7" rx="3.5" fill="{PALE}"/>'
-    return card("Portfolio", ["My site, built to work like a desktop.", "Open the Start menu and look around."], "Open the desktop", DEEP, PALE, art,
-                ".wn{transform-box:fill-box;transform-origin:center bottom;animation:wn 8s ease-out infinite backwards}@keyframes wn{0%{opacity:0;transform:translateY(40px) scale(.6)}6%,93%{opacity:1;transform:none}100%{opacity:0;transform:translateY(40px) scale(.6)}}"
-                ".bt{animation:bt 8s infinite}@keyframes bt{0%,10%,100%{opacity:1}5%{opacity:.4}}")
+def bar(title, note):
+    """One project as a single link bar, matching the LinkedIn one."""
+    def draw(n):
+        w, h = (420, 84) if n else (840, 68)
+        b = ("<style>.ar{animation:ar 1.8s ease-in-out infinite}@keyframes ar{50%{transform:translateX(7px)}}</style>"
+             f'<rect width="{w}" height="{h}" rx="14" fill="{LAMP}"/>')
+        if n:
+            b += t(20, 38, title, 24, NIGHT, "b") + t(20, 63, note, 16, NIGHT)
+        else:
+            b += t(28, 43, title, 26, NIGHT, "b") + t(w - 84, 41, note, 19, NIGHT, "", "end")
+        b += (f'<g class="ar"><path d="M{w-(50 if n else 60)} {h/2:.0f}h28m-11-11l11 11-11 11" fill="none" stroke="{NIGHT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        return svg(w, h, b, f"{title}: {note}")
+    return draw
 
 
 for name, fn in dict(header=header, terminal=terminal, tools=tools, impact=impact, timeline=timeline, board=board, quote=quote).items():
     save(OUT, name, fn)
-save(OUT, "clientlix", clientlix)
-for name, fn in dict(nakhra=nakhra, portfolio=portfolio).items():
-    (OUT / f"{name}.svg").write_text(fn(False), encoding="utf-8")
+for name, title, note in PROJECTS:
+    save(OUT, name, bar(title, note))

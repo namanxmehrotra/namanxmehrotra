@@ -51,12 +51,23 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 <a href="https://github.com/namanxmehrotra/clientlix-management">
 <picture>
   <source media="(max-width: 600px)" srcset="assets/clientlix-narrow.svg">
-  <img src="assets/clientlix.svg" width="100%" alt="Clientlix: billing and client management for Medialix, in PHP. Built on the open-source ClientFence and FOSSBilling, with GST invoicing for West Bengal, signed updates, session protection and a chained audit log added. See the code.">
+  <img src="assets/clientlix.svg" width="100%" alt="Clientlix: billing and client management for Medialix, in PHP. Built on the open-source ClientFence and FOSSBilling, with GST invoicing for West Bengal, signed updates, session protection and a chained audit log added.">
 </picture>
 </a>
 
-<a href="https://nakhraswag.com"><img src="assets/nakhra.svg" width="412" alt="Nakhra Swag: the WooCommerce store for my casual-wear brand, plus a Flutter app. Visit the store."></a>
-<a href="https://namanmehrotra.in"><img src="assets/portfolio.svg" width="412" alt="Portfolio: my site, built to work like a desktop. Open the Start menu and look around."></a>
+<a href="https://nakhraswag.com">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/nakhra-narrow.svg">
+  <img src="assets/nakhra.svg" width="100%" alt="Nakhra Swag: the WooCommerce store for my casual-wear brand, plus a Flutter app.">
+</picture>
+</a>
+
+<a href="https://namanmehrotra.in">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/portfolio-narrow.svg">
+  <img src="assets/portfolio.svg" width="100%" alt="Portfolio: my site, built to work like a desktop.">
+</picture>
+</a>
 
 ## Journey
 

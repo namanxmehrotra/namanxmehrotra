@@ -1,13 +1,14 @@
 """Redraws the static graphics. Edit the text below, then run: python scripts/draw_profile.py"""
-import pathlib
+import base64, pathlib, re
 from style import *
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 IMPACT = [("3+ years", "building Nakhra Swag,", "a casual-wear brand"), ("3 brands", "with tech I lead: Medialix,", "Nakhra Swag, Ezee2Host"),
           ("7 phases", "shipped in the first", "Clientlix release"), ("2 AWS", "Educate certificates:", "compute, generative AI")]
-TOOLS = [("Js", "JavaScript"), ("Php", "PHP"), ("Py", "Python"), ("Jv", "Java"), ("Rs", "Rust"), ("Ht", "HTML"), ("Cs", "CSS"), ("Sq", "MySQL"),
-         ("Fl", "Flutter"), ("Wp", "WordPress"), ("Wo", "WooCommerce"), ("El", "Elementor"), ("Aw", "AWS"), ("Lx", "Linux"), ("Ai", "Generative AI")]
-BOARD = ["Web projects", "E-commerce systems", "Hosting and cloud", "Technical planning", "Brand-led products"]
+TOOLS = [("Languages", [("javascript", "JavaScript"), ("php", "PHP"), ("python", "Python"), ("java", "Java"), ("rust", "Rust"), ("html5", "HTML"), ("css3", "CSS")]),
+         ("Sites, shops and apps", [("wordpress", "WordPress"), ("woocommerce", "WooCommerce"), ("elementor", "Elementor"), ("flutter", "Flutter")]),
+         ("Data and servers", [("mysql", "MySQL"), ("amazonwebservices", "AWS"), ("linux", "Linux")])]
+WORK = [("site", "Web projects"), ("cart", "E-commerce systems"), ("server", "Hosting and cloud"), ("plan", "Technical planning"), ("tag", "Brand-led products")]
 QUOTE = ["Someone opens their business", "on this code every morning.", "Build it that way."]
 STOPS = [("Jan 2023", "Nakhra Swag", "Co-founded"), ("Mar 2023", "AWS Educate", "Compute"),
          ("Aug 2024", "BCom (Hons)", "Bhawanipur College"), ("May 2025", "AWS Educate", "Generative AI")]
@@ -98,41 +99,76 @@ def header(n):
 LABEL = "Naman Mehrotra, drawn in dots. Technical Lead at Medialix and Co-Founder of Nakhra Swag, Kolkata"
 
 
+def logo(name, x, y, size):
+    """Places an official logo file from /logos, unchanged apart from size."""
+    d = pathlib.Path(__file__).resolve().parent.parent / "logos"
+    if (d / f"{name}.png").exists():
+        data = base64.b64encode((d / f"{name}.png").read_bytes()).decode()
+        return f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/png;base64,{data}"/>'
+    f = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<title>.*?</title>", "", (d / f"{name}.svg").read_text(), flags=re.S)
+    f = re.sub(r'\bid="', f'id="{name}-', f)
+    f = re.sub(r"url\(#", f"url(#{name}-", f)
+    f = re.sub(r'href="#', f'href="#{name}-', f)
+    tag = re.search(r"<svg[^>]*>", f)[0]
+    box = re.search(r'viewBox="([^"]*)"', tag)[1]
+    fill = re.search(r'\bfill="([^"]*)"', tag)
+    return (f'<svg xmlns:xlink="http://www.w3.org/1999/xlink" x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{box}"'
+            + (f' fill="{fill[1]}"' if fill else "") + ">" + f.split(tag, 1)[1].strip())
+
+
 def tools(n):
-    """A keyboard of tools. Keys are pressed one after another."""
-    per = [4, 4, 4, 3] if n else [8, 7]
-    w, h = (420, 536) if n else (840, 280)
-    kw = 82; gap = 96 if n else 98
-    b = (f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/><style>.k{{animation:pr {len(TOOLS)*.5}s infinite}}.g{{opacity:0;animation:gl {len(TOOLS)*.5}s infinite}}'
-         "@keyframes pr{0%,5%,100%{transform:none}2%{transform:translateY(6px)}}@keyframes gl{0%,7%,100%{opacity:0}2%{opacity:1}}</style>")
-    i = 0
-    for r, cnt in enumerate(per):
-        for c in range(cnt):
-            sym, name = TOOLS[i]
-            x = (21 if n else 30 + r * 48) + c * gap; y = 24 + r * 130; d = f'style="animation-delay:{i*.5}s"'
-            b += f'<rect x="{x}" y="{y+8}" width="{kw}" height="76" rx="11" fill="{DEEP}"/><g class="k" {d}><rect x="{x}" y="{y}" width="{kw}" height="74" rx="11" fill="{BLUE}"/>'
-            b += f'<rect class="g" {d} x="{x}" y="{y}" width="{kw}" height="74" rx="11" fill="{LAMP}"/>' + t(x + kw / 2, y + 49, sym, 34, "#FFFFFF", "b", "middle")
-            b += "</g>" + t(x + kw / 2, y + 106, name, 14.5, PALE, "", "middle")
+    """Real logos on light tiles. A lift passes along the tiles."""
+    size, gap, pad, cols = (84, 12, 24, 4) if n else (96, 14, 42, 7)
+    step, row = size + gap, size + 38
+    total = sum(len(g) for _, g in TOOLS)
+    b = (f"<style>.k{{animation:pr {total*.45:.1f}s ease-in-out infinite}}@keyframes pr{{0%,12%,100%{{transform:none}}5%{{transform:translateY(-8px)}}}}</style>")
+    i, y, col = 0, 28, 0
+    for g, (title, items) in enumerate(TOOLS):
+        x0 = pad + (4 * step if g == 2 and not n else 0)
+        b += t(x0, y + 18, title, 20, "#FFFFFF", "b")
+        for k, (file, name) in enumerate(items):
+            x, ty = x0 + k % cols * step, y + 34 + k // cols * row
+            ic = round(size * .6); off = (size - ic) / 2
+            b += (f'<g class="k" style="animation-delay:{i*.45:.2f}s"><rect x="{x}" y="{ty}" width="{size}" height="{size}" rx="16" fill="#F4F8FE"/>'
+                  + logo(file, x + off, ty + off, ic) + "</g>" + t(x + size / 2, ty + size + 21, name, 14.5 if not n else 13.5, PALE, "", "middle"))
             i += 1
-    return svg(w, h, b, "Tools: " + ", ".join(x for _, x in TOOLS))
+        if n or g != 1:
+            y += 34 + -(-len(items) // cols) * row + 18
+    w = 420 if n else 840; h = y - 8
+    return svg(w, h, f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/>' + b, "Tools: " + ", ".join(x for _, g in TOOLS for _, x in g))
+
+
+def icon(kind):
+    """Original line icons on a 64 x 64 grid, each with one small movement."""
+    line = f'fill="none" stroke="{PALE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'
+    return {
+        "site": f'<rect x="4" y="9" width="56" height="46" rx="6" {line}/><path d="M4 23h56" {line}/><path d="M14 35h18M14 44h10" {line}/><rect class="bl2" x="40" y="33" width="10" height="13" rx="2" fill="{LAMP}"/>',
+        "cart": f'<g class="roll"><path d="M4 10h9l8 32h28l7-23H16" {line}/><circle cx="25" cy="53" r="5" fill="{LAMP}"/><circle cx="45" cy="53" r="5" fill="{LAMP}"/></g>',
+        "server": "".join(f'<rect x="6" y="{6+i*19}" width="52" height="14" rx="4" {line}/><circle class="bl2" style="animation-delay:{i*.4}s" cx="17" cy="{13+i*19}" r="3.4" fill="{LAMP}"/><path d="M34 {13+i*19}h14" {line}/>' for i in range(3)),
+        "plan": f'<circle cx="12" cy="50" r="7" {line}/><circle cx="52" cy="14" r="7" {line}/><path d="M19 50h17a9 9 0 0 0 0-18H28a9 9 0 0 1 0-18h17" {line}/><circle r="5" fill="{LAMP}"><animateMotion dur="4s" repeatCount="indefinite" path="M12 50h24a9 9 0 0 0 0-18H28a9 9 0 0 1 0-18h24"/></circle>',
+        "tag": f'<g class="sway"><path d="M8 8h24l25 25a5 5 0 0 1 0 7L40 57a5 5 0 0 1-7 0L8 32z" {line}/><circle cx="21" cy="21" r="5" fill="{LAMP}"/></g>',
+    }[kind]
 
 
 def board(n):
-    """Departure board of the work he is open to."""
-    w, h = (420, 372) if n else (840, 372)
-    b = (f'<rect width="{w}" height="{h}" rx="14" fill="{DEEP}"/><style>.f{{transform-box:fill-box;transform-origin:center;animation:fl .45s ease-out backwards}}'
-         "@keyframes fl{from{transform:scaleY(0)}}.on{animation:bk 2.4s steps(1) infinite}@keyframes bk{50%{opacity:.25}}</style>")
-    b += t(24, 45, "Kolkata or remote", 25, "#FFFFFF", "b")
-    cols = 21; x0 = 24; pw = (w - 48 - (0 if n else 150)) / cols
-    for r, line in enumerate(BOARD):
-        y = 66 + r * 57
-        for c in range(cols):
-            ch = line.upper()[c] if c < len(line) else ""
-            b += (f'<g class="f" style="animation-delay:{r*.35+c*.04:.2f}s"><rect x="{x0+c*pw:.1f}" y="{y}" width="{pw-2:.1f}" height="44" rx="3" fill="{NIGHT}"/>'
-                  + (t(round(x0 + c * pw + pw / 2 - 1, 1), y + 30, ch, 20 if n else 25, LAMP, "b", "middle") if ch.strip() else "") + "</g>")
-        if not n:
-            b += f'<circle class="on" style="animation-delay:{r*.3}s" cx="694" cy="{y+22}" r="7" fill="{LAMP}"/>' + t(712, y + 29, "Available", 20, "#FFFFFF")
-    return svg(w, h, b, "Open to: " + ", ".join(BOARD) + ". Kolkata or remote.")
+    """The work he is open to, one panel each."""
+    w, cols, pad, gap = (420, 2, 16, 12) if n else (840, 3, 24, 16)
+    cw, ch = (w - 2 * pad - (cols - 1) * gap) / cols, 150 if n else 164
+    h = 2 * pad + -(-6 // cols) * (ch + gap) - gap
+    b = (f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/><style>.bl2{{animation:bk 1.6s steps(1) infinite}}@keyframes bk{{50%{{opacity:.2}}}}'
+         ".roll{animation:ro 3.6s ease-in-out infinite}@keyframes ro{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}"
+         ".sway{transform-origin:21px 21px;animation:sy 3.2s ease-in-out infinite}@keyframes sy{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}</style>")
+    for i, (kind, name) in enumerate(WORK + [(None, None)]):
+        x, y = pad + i % cols * (cw + gap), pad + i // cols * (ch + gap)
+        if kind:
+            b += (f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{DEEP}"/><g transform="translate({x+20} {y+22})">{icon(kind)}</g>'
+                  + t(x + (14 if n else 20), y + ch - 22, name, 17 if n else 22, "#FFFFFF", "b"))
+        else:
+            b += (f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{BLUE}"/>'
+                  + t(x + 20, y + 50, "Kolkata", 24 if n else 28, "#FFFFFF", "b") + t(x + 20, y + 80, "or remote", 24 if n else 28, "#FFFFFF", "b")
+                  + t(x + 20, y + ch - 22, "Message me", 18 if n else 20, "#FFFFFF")
+                  + f'<path d="M{x+cw-46} {y+ch-28}h22m-9-9l9 9-9 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(w, h, b, "Open to: " + ", ".join(x for _, x in WORK) + ". Kolkata or remote.")
 
 
 def impact(n):

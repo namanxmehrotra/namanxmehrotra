@@ -1,7 +1,6 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/header-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Naman Mehrotra, portrait in animated dots. Technical Lead at Medialix and Co-Founder of Nakhra Swag, Kolkata">
+  <img src="assets/header.svg" width="100%" alt="Naman Mehrotra, portrait in animated dots. Technical Lead at Medialix and Co-Founder of Nakhra Swag, Kolkata">
 </picture>
 
 I build and run web systems: full-stack development, hosting and servers, and e-commerce.
@@ -12,30 +11,26 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/tools-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
-  <img src="assets/tools-light.svg" width="100%" alt="Tools: JavaScript, PHP, Python, Java, Rust, HTML, CSS, MySQL, Flutter, WordPress, WooCommerce, Elementor, AWS, Linux, generative AI">
+  <img src="assets/tools.svg" width="100%" alt="Tools: JavaScript, PHP, Python, Java, Rust, HTML, CSS, MySQL, Flutter, WordPress, WooCommerce, Elementor, AWS, Linux">
 </picture>
 
 ## Streak
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/streak-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg">
-  <img src="assets/streak-light.svg" width="100%" alt="Contribution streak, updated twice a day. The owl wakes up when the streak is alive.">
+  <img src="assets/streak.svg" width="100%" alt="Contribution streak, updated twice a day. The owl wakes up when the streak is alive.">
 </picture>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/years-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/years-dark.svg">
-  <img src="assets/years-light.svg" width="100%" alt="Contributions per year on GitHub, updated twice a day">
+  <img src="assets/years.svg" width="100%" alt="Contributions per year on GitHub, updated twice a day">
 </picture>
 
 ## Impact
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/impact-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
-  <img src="assets/impact-light.svg" width="100%" alt="3+ years building Nakhra Swag. Tech lead for 3 brands. 7 phases shipped in the first Clientlix release. 2 AWS Educate certificates.">
+  <img src="assets/impact.svg" width="100%" alt="3+ years building Nakhra Swag. Tech lead for 3 brands. 7 phases shipped in the first Clientlix release. 2 AWS Educate certificates.">
 </picture>
 
 ## Projects
@@ -50,8 +45,7 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/timeline-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
-  <img src="assets/timeline-light.svg" width="100%" alt="Career route map. The same details are in the text version below.">
+  <img src="assets/timeline.svg" width="100%" alt="Career route map. The same details are in the text version below.">
 </picture>
 
 <details>
@@ -68,14 +62,14 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 
 ## Open to
 
+<a href="https://www.linkedin.com/in/namanxmehrotra/">
 <picture>
   <source media="(max-width: 600px)" srcset="assets/board-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.svg">
-  <img src="assets/board-light.svg" width="100%" alt="Open to web projects, e-commerce systems, hosting and cloud, technical planning and brand-led products. Kolkata or remote.">
+  <img src="assets/board.svg" width="100%" alt="Open to web projects, e-commerce systems, hosting and cloud, technical planning and brand-led products. Kolkata or remote.">
 </picture>
+</a>
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/quote-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg">
-  <img src="assets/quote-light.svg" width="100%" alt="Someone opens their business on this code every morning. Build it that way.">
+  <img src="assets/quote.svg" width="100%" alt="Someone opens their business on this code every morning. Build it that way.">
 </picture>

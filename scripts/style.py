@@ -49,17 +49,8 @@ def owl(x, y, s, awake):
             f'<path d="M52 162v9M60 163v9M80 163v9M88 162v9" stroke="{LAMP}" stroke-width="5" stroke-linecap="round"/>{extra}</g>')
 
 
-# Dark mode swaps the blues for reds.
-RED = {NIGHT: "#17070A", DEEP: "#6B1019", BLUE: "#E8283C", SKY: "#FF9298", PALE: "#FCE4E2"}
-
 
 def save(folder, name, draw):
-    """Writes name-light.svg and name-dark.svg for wide screens, and one name-narrow.svg that holds both colours."""
-    s = red = draw(False)
-    for a, b in RED.items():
-        red = red.replace(a, b)
-    (folder / f"{name}-light.svg").write_text(s, encoding="utf-8")
-    (folder / f"{name}-dark.svg").write_text(red, encoding="utf-8")
-    css = "".join(f'[fill="{a}"]{{fill:{b}}}[stroke="{a}"]{{stroke:{b}}}' for a, b in RED.items())
-    s = draw(True).replace("</style>", "@media (prefers-color-scheme:dark){" + css + "}</style>", 1)
-    (folder / f"{name}-narrow.svg").write_text(s, encoding="utf-8")
+    """Writes name.svg for wide screens and name-narrow.svg for phones."""
+    (folder / f"{name}.svg").write_text(draw(False), encoding="utf-8")
+    (folder / f"{name}-narrow.svg").write_text(draw(True), encoding="utf-8")

@@ -1,8 +1,10 @@
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/header-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/header-narrow-dark.svg">
+  <img src="assets/header-dark.svg#gh-dark-mode-only" width="100%" alt="Naman Mehrotra, portrait in animated dots. Technical Lead at Medialix and Co-Founder of Nakhra Swag, Kolkata">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/header-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Naman Mehrotra, portrait in animated dots. Technical Lead at Medialix and Co-Founder of Nakhra Swag, Kolkata">
+  <img src="assets/header-light.svg#gh-light-mode-only" width="100%" alt="Naman Mehrotra, portrait in animated dots. Technical Lead at Medialix and Co-Founder of Nakhra Swag, Kolkata">
 </picture>
 
 I build and run web systems: full-stack development, hosting and servers, and e-commerce.
@@ -12,35 +14,43 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 ## Tools
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/tools-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/tools-narrow-dark.svg">
+  <img src="assets/tools-dark.svg#gh-dark-mode-only" width="100%" alt="Tools: JavaScript, PHP, Python, Java, Rust, HTML, CSS, MySQL, Flutter, WordPress, WooCommerce, Elementor, AWS, Linux, generative AI">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/tools-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
-  <img src="assets/tools-light.svg" width="100%" alt="Tools: JavaScript, PHP, Python, Java, Rust, HTML, CSS, MySQL, Flutter, WordPress, WooCommerce, Elementor, AWS, Linux, generative AI">
+  <img src="assets/tools-light.svg#gh-light-mode-only" width="100%" alt="Tools: JavaScript, PHP, Python, Java, Rust, HTML, CSS, MySQL, Flutter, WordPress, WooCommerce, Elementor, AWS, Linux, generative AI">
 </picture>
 
 ## Streak
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/streak-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/streak-narrow-dark.svg">
+  <img src="assets/streak-dark.svg#gh-dark-mode-only" width="100%" alt="Contribution streak, updated twice a day. The owl wakes up when the streak is alive.">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/streak-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg">
-  <img src="assets/streak-light.svg" width="100%" alt="Contribution streak, updated twice a day. The owl wakes up when the streak is alive.">
+  <img src="assets/streak-light.svg#gh-light-mode-only" width="100%" alt="Contribution streak, updated twice a day. The owl wakes up when the streak is alive.">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/years-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/years-narrow-dark.svg">
+  <img src="assets/years-dark.svg#gh-dark-mode-only" width="100%" alt="Contributions per year on GitHub, updated twice a day">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/years-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/years-dark.svg">
-  <img src="assets/years-light.svg" width="100%" alt="Contributions per year on GitHub, updated twice a day">
+  <img src="assets/years-light.svg#gh-light-mode-only" width="100%" alt="Contributions per year on GitHub, updated twice a day">
 </picture>
 
 ## Impact
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/impact-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/impact-narrow-dark.svg">
+  <img src="assets/impact-dark.svg#gh-dark-mode-only" width="100%" alt="3+ years building Nakhra Swag. Tech lead for 3 brands. 7 phases shipped in the first Clientlix release. 2 AWS Educate certificates.">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/impact-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
-  <img src="assets/impact-light.svg" width="100%" alt="3+ years building Nakhra Swag. Tech lead for 3 brands. 7 phases shipped in the first Clientlix release. 2 AWS Educate certificates.">
+  <img src="assets/impact-light.svg#gh-light-mode-only" width="100%" alt="3+ years building Nakhra Swag. Tech lead for 3 brands. 7 phases shipped in the first Clientlix release. 2 AWS Educate certificates.">
 </picture>
 
 ## Projects
@@ -54,10 +64,12 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 ## Journey
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/timeline-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/timeline-narrow-dark.svg">
+  <img src="assets/timeline-dark.svg#gh-dark-mode-only" width="100%" alt="Career route map. The same details are in the text version below.">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/timeline-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
-  <img src="assets/timeline-light.svg" width="100%" alt="Career route map. The same details are in the text version below.">
+  <img src="assets/timeline-light.svg#gh-light-mode-only" width="100%" alt="Career route map. The same details are in the text version below.">
 </picture>
 
 <details>
@@ -75,15 +87,19 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 ## Open to
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/board-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/board-narrow-dark.svg">
+  <img src="assets/board-dark.svg#gh-dark-mode-only" width="100%" alt="Open to web projects, e-commerce systems, hosting and cloud, technical planning and brand-led products. Kolkata or remote.">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/board-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.svg">
-  <img src="assets/board-light.svg" width="100%" alt="Open to web projects, e-commerce systems, hosting and cloud, technical planning and brand-led products. Kolkata or remote.">
+  <img src="assets/board-light.svg#gh-light-mode-only" width="100%" alt="Open to web projects, e-commerce systems, hosting and cloud, technical planning and brand-led products. Kolkata or remote.">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/quote-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/quote-narrow-dark.svg">
+  <img src="assets/quote-dark.svg#gh-dark-mode-only" width="100%" alt="Someone opens their business on this code every morning. Build it that way.">
+</picture>
+<picture>
   <source media="(max-width: 600px)" srcset="assets/quote-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg">
-  <img src="assets/quote-light.svg" width="100%" alt="Someone opens their business on this code every morning. Build it that way.">
+  <img src="assets/quote-light.svg#gh-light-mode-only" width="100%" alt="Someone opens their business on this code every morning. Build it that way.">
 </picture>

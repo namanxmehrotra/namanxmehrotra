@@ -359,4 +359,4 @@ def bar(title, note):
 for name, fn in dict(header=header, terminal=terminal, tools=tools, impact=impact, timeline=timeline, board=board, quote=quote).items():
     save(OUT, name, fn)
 for name, title, note in PROJECTS:
-    save(OUT, name, bar(title, note))
+    save(OUT, f"link-{name}", bar(title, note))

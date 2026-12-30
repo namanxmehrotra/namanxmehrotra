@@ -41,6 +41,13 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 
 ## Projects
 
+<a href="https://github.com/namanxmehrotra/clientlix-management/issues">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/progress-narrow.svg">
+  <img src="assets/progress.svg" width="100%" alt="Clientlix progress: share of its GitHub issues closed, the phase just finished and the one up next. Updated twice a day.">
+</picture>
+</a>
+
 **[Clientlix](https://github.com/namanxmehrotra/clientlix-management)**: billing and client management for Medialix, in PHP. Built on the open-source ClientFence and FOSSBilling, with GST invoicing for West Bengal, signed updates, session protection and a chained audit log added.
 
 **[Nakhra Swag](https://nakhraswag.com)**: the WooCommerce store for my casual-wear brand, plus a Flutter app experience.
@@ -71,7 +78,7 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 <a href="https://www.linkedin.com/in/namanxmehrotra/">
 <picture>
   <source media="(max-width: 600px)" srcset="assets/board-narrow.svg">
-  <img src="assets/board.svg" width="100%" alt="Open to web projects, e-commerce systems, hosting and cloud, technical planning and brand-led products. Kolkata or remote.">
+  <img src="assets/board.svg" width="100%" alt="Open to web projects, hosting and cloud, e-commerce, technical planning and brand-led products. Kolkata or remote. Message me on LinkedIn.">
 </picture>
 </a>
 

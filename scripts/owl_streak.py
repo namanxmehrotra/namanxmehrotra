@@ -1,17 +1,17 @@
-"""Draws the streak and years graphics from the public GitHub contribution calendar. Standard library only."""
-import datetime as dt, json, os, pathlib, sys, urllib.request
+"""Draws the streak, years and Clientlix progress graphics from public GitHub data. Standard library only."""
+import datetime as dt, json, os, pathlib, re, sys, textwrap, urllib.request
 from style import *
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 
 
-def ask(q, login, token):
+def ask(q, login, token, root="user"):
     r = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": q, "variables": {"l": login}}).encode(),
                                {"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     data = json.load(urllib.request.urlopen(r, timeout=30))
     if data.get("errors"):
         sys.exit(str(data["errors"]))
-    return data["data"]["user"]
+    return data["data"][root]
 
 
 def fetch(login, token):
@@ -86,7 +86,59 @@ def years(data, narrow=False):
     return svg(w, h, b, "Contributions per year: " + ", ".join(f"{y}: {c}" for y, c in data.items()))
 
 
+def fetch_issues(login, token, repo="clientlix-management"):
+    count = "open:issues(states:OPEN){totalCount} closed:issues(states:CLOSED){totalCount}"
+    r = ask("query($l:String!){repository(owner:$l,name:\"" + repo + "\"){" + count + " milestones(first:50){nodes{title " + count + "}}}}", login, token, "repository")
+    num = lambda title: int((re.search(r"\d+", title) or [999])[0])
+    phases = sorted(((m["title"], m["closed"]["totalCount"], m["open"]["totalCount"]) for m in r["milestones"]["nodes"]), key=lambda m: num(m[0]))
+    return r["closed"]["totalCount"], r["open"]["totalCount"], phases
+
+
+def progress(closed, still_open, phases, narrow=False):
+    """One segment per issue. Closed ones fill from the left."""
+    total = max(1, closed + still_open); pct = min(round(closed * 100 / total), 99 if still_open else 100)
+    done = [p for p in phases if p[1] and not p[2]]; todo = [p for p in phases if p[2]]
+    w, pad = (420, 24) if narrow else (840, 32)
+    b = ("<style>.sg{animation:sg .35s ease-out backwards}@keyframes sg{from{opacity:0;transform:translateY(10px)}}"
+         ".nx{animation:nx 1.8s ease-in-out infinite}@keyframes nx{50%{opacity:.35}}</style>")
+    b += t(pad, 78, f"{pct}%", 64, "#FFFFFF", "b")
+    if narrow:
+        b += t(pad, 112, f"{closed} of {total} Clientlix issues closed", 20, PALE); top = 134
+    else:
+        b += t(w - pad, 52, "Clientlix", 24, "#FFFFFF", "b", "end") + t(w - pad, 79, f"{closed} of {total} issues closed", 19, PALE, "", "end"); top = 104
+    n = min(total, 60); lit = round(closed / total * n); step = (w - 2 * pad + 4) / n
+    for i in range(n):
+        x = pad + i * step
+        box = f'x="{x:.1f}" y="{top}" width="{step-4:.1f}" height="44" rx="4"'
+        b += f'<rect {box} fill="{DEEP}"/>'
+        if i < lit:
+            b += f'<rect class="sg" style="animation-delay:{.2+i*.04:.2f}s" {box} fill="{BLUE}"/>'
+        elif i == lit:
+            b += f'<rect class="nx" {box} fill="{LAMP}"/>'
+    y = top + 82; notes = []
+    if done:
+        notes.append(("Just finished", done[-1], SKY))
+    if todo:
+        notes.append(("Up next", todo[0], LAMP))
+    for i, (head, (title, c, o), col) in enumerate(notes):
+        x = pad if narrow else pad + i * (w - 2 * pad) / 2
+        lines = textwrap.wrap(title, 34)[:2]
+        b += t(x, y, head, 17, col, "b")
+        for j, q in enumerate(lines):
+            b += t(x, y + 27 + j * 25, q, 20, "#FFFFFF")
+        b += t(x, y + 27 + len(lines) * 25, f"{c} of {c+o} done", 17, PALE)
+        if narrow:
+            y += 27 + len(lines) * 25 + 40
+    h = y - 14 if narrow else y + 27 + 50 + 26
+    lab = f"Clientlix progress: {closed} of {total} issues closed, {pct}%. " + ". ".join(f"{a}: {m[0]}" for a, m, _ in notes)
+    return svg(w, h, f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/>' + b, lab.replace("&", "and").replace('"', "").replace("<", ""))
+
+
 if __name__ == "__main__":
-    days, per_year = fetch(os.environ["LOGIN"], os.environ["GH_TOKEN"])
+    login, token = os.environ["LOGIN"], os.environ["GH_TOKEN"]
+    days, per_year = fetch(login, token)
     save(OUT, "streak", lambda n: draw(days, n))
     save(OUT, "years", lambda n: years(per_year, n))
+    issues = fetch_issues(login, token)
+    print("Clientlix issues:", issues)
+    save(OUT, "progress", lambda n: progress(*issues, n))

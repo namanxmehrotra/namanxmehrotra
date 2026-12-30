@@ -16,7 +16,9 @@ PROMPT = "naman@kolkata:~$ "
 SKILLS = [("build", ["full-stack development", "web apps", "UI/UX"]), ("run", ["web hosting", "servers", "migrations"]),
           ("sell", ["e-commerce", "brand development", "product strategy"]), ("lead", ["team leadership", "business strategy"]),
           ("speak", ["English", "Hindi", "Bengali"])]
-WORK = [("site", "Web projects"), ("cart", "E-commerce systems"), ("server", "Hosting and cloud"), ("plan", "Technical planning"), ("tag", "Brand-led products")]
+WORK = [("site", "Web projects", ["WordPress, Elementor", "or custom PHP"]), ("server", "Hosting and cloud", ["Servers, migrations", "and steady uptime"]),
+        ("shop", "E-commerce", ["WooCommerce stores,", "like Nakhra Swag"]), ("plan", "Technical planning", ["What to build first,", "and in what order"]),
+        ("brand", "Brand-led products", ["From the first idea", "to the online shelf"])]
 QUOTE = ["Someone opens their business", "on this code every morning.", "Build it that way."]
 STOPS = [("Jan 2023", "Nakhra Swag", "Co-founded"), ("Mar 2023", "AWS Educate", "Compute"),
          ("Aug 2024", "BCom (Hons)", "Bhawanipur College"), ("May 2025", "AWS Educate", "Generative AI")]
@@ -200,37 +202,73 @@ def terminal(n):
     return svg(w, h, b, "Command prompt. Skills: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in SKILLS), mono=True)
 
 
-def icon(kind):
-    """Original line icons on a 64 x 64 grid, each with one small movement."""
-    line = f'fill="none" stroke="{PALE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'
-    return {
-        "site": f'<rect x="4" y="9" width="56" height="46" rx="6" {line}/><path d="M4 23h56" {line}/><path d="M14 35h18M14 44h10" {line}/><rect class="bl2" x="40" y="33" width="10" height="13" rx="2" fill="{LAMP}"/>',
-        "cart": f'<g class="roll"><path d="M4 10h9l8 32h28l7-23H16" {line}/><circle cx="25" cy="53" r="5" fill="{LAMP}"/><circle cx="45" cy="53" r="5" fill="{LAMP}"/></g>',
-        "server": "".join(f'<rect x="6" y="{6+i*19}" width="52" height="14" rx="4" {line}/><circle class="bl2" style="animation-delay:{i*.4}s" cx="17" cy="{13+i*19}" r="3.4" fill="{LAMP}"/><path d="M34 {13+i*19}h14" {line}/>' for i in range(3)),
-        "plan": f'<circle cx="12" cy="50" r="7" {line}/><circle cx="52" cy="14" r="7" {line}/><path d="M19 50h17a9 9 0 0 0 0-18H28a9 9 0 0 1 0-18h17" {line}/><circle r="5" fill="{LAMP}"><animateMotion dur="4s" repeatCount="indefinite" path="M12 50h24a9 9 0 0 0 0-18H28a9 9 0 0 1 0-18h24"/></circle>',
-        "tag": f'<g class="sway"><path d="M8 8h24l25 25a5 5 0 0 1 0 7L40 57a5 5 0 0 1-7 0L8 32z" {line}/><circle cx="21" cy="21" r="5" fill="{LAMP}"/></g>',
-    }[kind]
+def scene(kind):
+    """Small moving scenes on a 200 x 110 stage, all original."""
+    if kind == "site":      # a page that builds itself
+        blocks = [(14, 32, 92, 34, SKY), (14, 74, 42, 24, BLUE), (62, 74, 44, 24, BLUE), (114, 32, 72, 9, NIGHT), (114, 47, 58, 7, SKY), (114, 60, 64, 7, SKY), (114, 79, 46, 19, LAMP)]
+        return (f'<rect width="200" height="110" rx="9" fill="#FFFFFF"/><path d="M0 20V9a9 9 0 0 1 9-9h182a9 9 0 0 1 9 9v11z" fill="{NIGHT}"/>'
+                + "".join(f'<circle cx="{12+i*12}" cy="10" r="3.4" fill="{c}"/>' for i, c in enumerate((BLUE, SKY, LAMP)))
+                + "".join(f'<rect class="bd" style="animation-delay:{i*.28:.2f}s" x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{c}"/>' for i, (x, y, w, h, c) in enumerate(blocks)))
+    if kind == "server":    # a rack with a live pulse
+        rack = "".join(f'<rect y="{i*38}" width="86" height="32" rx="6" fill="{NIGHT}"/><circle class="bk" style="animation-delay:{i*.4}s" cx="15" cy="{16+i*38}" r="4.5" fill="{LAMP}"/>'
+                       f'<path d="M32 {16+i*38}h42" stroke="{SKY}" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 9"/>' for i in range(3))
+        return rack + f'<path class="pl" pathLength="100" d="M86 54h22l8-26 14 52 10-38 7 12h53" fill="none" stroke="{LAMP}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    if kind == "shop":      # a T-shirt drops into a parcel
+        return (f'<g class="dr"><path d="M80 6l-22 13 9 17 10-5v35h46V31l10 5 9-17-22-13c-4 9-36 9-40 0z" fill="{BLUE}"/><circle cx="100" cy="40" r="7" fill="{LAMP}"/></g>'
+                f'<path d="M52 58h96v46a6 6 0 0 1-6 6H58a6 6 0 0 1-6-6z" fill="{NIGHT}"/><path d="M52 58l-16 15 16 7zM148 58l16 15-16 7z" fill="{DEEP}"/><path d="M90 58h20v18l-10-6-10 6z" fill="{LAMP}"/>')
+    if kind == "plan":      # a schedule filling in
+        bars = [(0, 74, SKY), (44, 82, BLUE), (90, 62, LAMP), (128, 72, SKY)]
+        return ("".join(f'<path d="M{i*50} 0v110" stroke="{BLUE}" stroke-width="1.5" opacity=".6"/>' for i in range(5))
+                + "".join(f'<rect class="gr" style="animation-delay:{i*.5}s" x="{x}" y="{8+i*26}" width="{w}" height="17" rx="8.5" fill="{c}"/>' for i, (x, w, c) in enumerate(bars)))
+    return ("".join(f'<g class="fan" style="--r:{r}deg;animation-delay:{i*.12:.2f}s"><rect x="78" y="4" width="46" height="100" rx="7" fill="{c}"/><rect x="84" y="80" width="34" height="17" rx="3" fill="#FFFFFF"/></g>'
+                    for i, (r, c) in enumerate(((-42, NIGHT), (-14, DEEP), (14, BLUE), (42, LAMP)))))
 
 
 def board(n):
-    """The work he is open to, one panel each."""
-    w, cols, pad, gap = (420, 2, 16, 12) if n else (840, 3, 24, 16)
-    cw, ch = (w - 2 * pad - (cols - 1) * gap) / cols, 150 if n else 164
-    h = 2 * pad + -(-6 // cols) * (ch + gap) - gap
-    b = (f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/><style>.bl2{{animation:bk 1.6s steps(1) infinite}}@keyframes bk{{50%{{opacity:.2}}}}'
-         ".roll{animation:ro 3.6s ease-in-out infinite}@keyframes ro{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}"
-         ".sway{transform-origin:21px 21px;animation:sy 3.2s ease-in-out infinite}@keyframes sy{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}</style>")
-    for i, (kind, name) in enumerate(WORK + [(None, None)]):
-        x, y = pad + i % cols * (cw + gap), pad + i // cols * (ch + gap)
-        if kind:
-            b += (f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{DEEP}"/><g transform="translate({x+20} {y+22})">{icon(kind)}</g>'
-                  + t(x + (14 if n else 20), y + ch - 22, name, 17 if n else 22, "#FFFFFF", "b"))
+    """The work he is open to: five illustrated panels and a way to get in touch."""
+    look = {"site": (BLUE, "#FFFFFF", "#FFFFFF"), "server": (DEEP, "#FFFFFF", PALE), "shop": (PALE, NIGHT, DEEP), "plan": (DEEP, "#FFFFFF", PALE), "brand": (SKY, NIGHT, NIGHT)}
+    css = ("<style>.bd{animation:bd 7s ease-out infinite backwards}@keyframes bd{0%{opacity:0;transform:translateY(8px)}7%,92%{opacity:1;transform:none}100%{opacity:0}}"
+           ".bk{animation:bk 1.4s steps(1) infinite}@keyframes bk{50%{opacity:.25}}"
+           ".pl{stroke-dasharray:100;animation:pl 3.2s linear infinite}@keyframes pl{0%{stroke-dashoffset:100}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}"
+           ".dr{animation:dr 4s ease-in infinite}@keyframes dr{0%{transform:translateY(-14px);opacity:0}15%,45%{transform:none;opacity:1}75%,100%{transform:translateY(56px);opacity:1}}"
+           ".gr{transform-box:fill-box;transform-origin:left;animation:gr 6s ease-out infinite backwards}@keyframes gr{0%{transform:scaleX(0)}14%,94%{transform:none}100%{transform:scaleX(0)}}"
+           ".fan{transform-origin:101px 118px;transform:rotate(var(--r));animation:fan 5s ease-in-out infinite}@keyframes fan{0%,100%{transform:rotate(calc(var(--r)*.45))}35%,75%{transform:rotate(var(--r))}}"
+           ".ar{animation:ar 1.8s ease-in-out infinite}@keyframes ar{50%{transform:translateX(7px)}}</style>")
+    # x, y, width, height, scene scale, text beside the scene?
+    if n:
+        w, cta = 420, 5 * 174 + 16
+        spots = [(16, 16 + i * 174, 388, 162, .82, True) for i in range(5)]
+    else:
+        w, cta = 840, 24 + 206 + 16 + 250 + 16
+        spots = [(24, 24, 456, 206, 1.12, True), (496, 24, 320, 206, .78, False)] + [(24 + i * 269.33, 246, 253.33, 250, .98, False) for i in range(3)]
+    b = ""
+    for (kind, title, sub), (x, y, cw, ch, k, side) in zip(WORK, spots):
+        bg, ink, soft = look[kind]; sw, sh = 200 * k, 110 * k
+        if side:
+            tx, ty, sx, sy = x + (18 if n else 26), y + ch / 2 - 18, x + cw - sw - (16 if n else 26), y + (ch - sh) / 2
         else:
-            b += (f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{BLUE}"/>'
-                  + t(x + 20, y + 50, "Kolkata", 24 if n else 28, "#FFFFFF", "b") + t(x + 20, y + 80, "or remote", 24 if n else 28, "#FFFFFF", "b")
-                  + t(x + 20, y + ch - 22, "Message me", 18 if n else 20, "#FFFFFF")
-                  + f'<path d="M{x+cw-46} {y+ch-28}h22m-9-9l9 9-9 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    return svg(w, h, b, "Open to: " + ", ".join(x for _, x in WORK) + ". Kolkata or remote.")
+            tx, ty, sx, sy = x + 22, y + ch - 70, x + 22 + (cw - 44 - sw) / 2, y + 26
+            if kind == "server":
+                sx, sy = x + 24, y + 20
+        fs = 20 if n else 25
+        head = ([title] if not (n and len(title) > 13) else title.rsplit(" ", 1))
+        ty -= (len(head) - 1) * 12
+        clip = f'<clipPath id="b{kind}"><rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" rx="14"/></clipPath>'
+        b += (f'{clip}<g clip-path="url(#b{kind})"><rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" fill="{bg}"/>'
+              f'<g transform="translate({sx:.1f} {sy:.1f}) scale({k})">{scene(kind)}</g></g>')
+        for j, q in enumerate(head):
+            b += t(round(tx, 1), round(ty + j * 23, 1), q, fs, ink, "b")
+        ty += (len(head) - 1) * 23
+        for j, q in enumerate(sub):
+            b += t(round(tx, 1), round(ty + (23 if n else 27) + j * (19 if n else 22), 1), q, 14.5 if n else 17, soft)
+    ch = 64; cw = w - (32 if n else 48); x = (w - cw) / 2
+    b += f'<rect x="{x}" y="{cta}" width="{cw}" height="{ch}" rx="14" fill="{LAMP}"/>'
+    b += t(x + (18 if n else 26), cta + 40, "Message me on LinkedIn", 21 if n else 25, NIGHT, "b")
+    if not n:
+        b += t(x + cw - 80, cta + 39, "Kolkata or remote", 19, NIGHT, "", "end")
+    b += f'<g class="ar"><path d="M{x+cw-58} {cta+32}h28m-11-11l11 11-11 11" fill="none" stroke="{NIGHT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>'
+    h = cta + ch + (16 if n else 24)
+    return svg(w, h, f'{css}<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/>' + b, "Open to: " + ", ".join(x[1] for x in WORK) + ". Kolkata or remote. Message me on LinkedIn.")
 
 
 def impact(n):

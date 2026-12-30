@@ -418,16 +418,6 @@ def portfolio(_):
 
 for name, fn in dict(header=header, terminal=terminal, tools=tools, impact=impact, timeline=timeline, board=board, quote=quote).items():
     save(OUT, name, fn)
-# The project cards are red.
-RED = {NIGHT: "#1C070B", DEEP: "#6B1019", BLUE: "#DB2137", SKY: "#FF9298", PALE: "#FCE4E2"}
-
-
-def red(svg_text):
-    for a, b in RED.items():
-        svg_text = svg_text.replace(a, b)
-    return svg_text
-
-
-save(OUT, "clientlix", lambda n: red(clientlix(n)))
+save(OUT, "clientlix", clientlix)
 for name, fn in dict(nakhra=nakhra, portfolio=portfolio).items():
-    (OUT / f"{name}.svg").write_text(red(fn(False)), encoding="utf-8")
+    (OUT / f"{name}.svg").write_text(fn(False), encoding="utf-8")

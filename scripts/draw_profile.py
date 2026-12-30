@@ -243,19 +243,22 @@ def impact(n):
 
 
 def quote(n):
-    w, h = (420, 236) if n else (840, 196)
-    cut = 0 if n else 620
-    b = f'<path d="M0 0H{w}V{h}H0Z" fill="{PALE}"/>'
-    size = 26 if n else 34
+    """The closing quote in painted lettering, written on line by line, then signed."""
+    w, h, size, lh, x, y0 = (420, 300, 35, 46, 28, 62) if n else (840, 260, 54, 66, 44, 78)
+    b = (f'<clipPath id="q"><rect width="{w}" height="{h}" rx="14"/></clipPath><style>.w{{animation:wr 1.1s ease-in-out backwards;transform:translateX({w}px)}}'
+         f'@keyframes wr{{from{{transform:none}}}}</style><g clip-path="url(#q)"><rect width="{w}" height="{h}" fill="{PALE}"/>')
+    cover = lambda x, y, wd, ht, d: f'<rect class="w" style="animation-delay:{d}s" x="{x}" y="{y}" width="{wd}" height="{ht}" fill="{PALE}"/>'
     for i, q in enumerate(QUOTE):
-        b += t(28 if n else 40, (52 if n else 62) + i * (size + 8), q, size, NIGHT, "b")
+        b += t(x, y0 + i * lh, q, size, BLUE if i == 2 else NIGHT, "y")
+    for i in range(3):
+        b += cover(0, y0 + i * lh - size * .82, w, lh + 1, .4 + i * 1.0)
     if n:
-        b += f'<path d="M0 158H{w}" stroke="{DEEP}" stroke-width="2" stroke-dasharray="3 7"/>' + owl(24, 172, .32, True)
-        b += t(84, 194, "Naman Mehrotra", 19, DEEP, "b") + t(84, 217, "Kolkata", 17, DEEP)
+        b += f'<path d="M0 206H{w}" stroke="{DEEP}" stroke-width="2" stroke-dasharray="3 7"/>' + owl(28, 222, .36, True)
+        b += t(98, 252, "Naman Mehrotra", 29, DEEP, "y") + cover(94, 222, w, 42, 3.4) + t(98, 277, "Kolkata", 17, DEEP)
     else:
-        b += f'<path d="M{cut} 0V{h}" stroke="{DEEP}" stroke-width="2" stroke-dasharray="3 7"/>' + owl(694, 20, .55, True)
-        b += t(730, 152, "Naman Mehrotra", 19, DEEP, "b", "middle") + t(730, 175, "Kolkata", 17, DEEP, "", "middle")
-    return svg(w, h, b, " ".join(QUOTE))
+        b += f'<rect x="606" width="{w-606}" height="{h}" fill="{PALE}"/><path d="M606 0V{h}" stroke="{DEEP}" stroke-width="2" stroke-dasharray="3 7"/>' + owl(676, 28, .68, True)
+        b += t(723, 202, "Naman Mehrotra", 31, DEEP, "y", "middle") + cover(612, 172, w, 42, 3.4) + t(723, 229, "Kolkata", 17, DEEP, "", "middle")
+    return svg(w, h, b + "</g>", " ".join(QUOTE) + " Naman Mehrotra", script=True)
 
 
 def dot(x, y, col=PALE, r=10):

@@ -7,11 +7,17 @@ I build and run web systems: full-stack development, hosting and servers, and e-
 
 **[Website](https://namanmehrotra.in)** · **[LinkedIn](https://www.linkedin.com/in/namanxmehrotra/)** · **[Clientlix](https://github.com/namanxmehrotra/clientlix-management)** · **[Nakhra Swag](https://nakhraswag.com)**
 
-## Tools
+## Skills
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/terminal-narrow.svg">
+  <img src="assets/terminal.svg" width="100%" alt="Command prompt listing skills. Build: full-stack development, web apps, UI/UX. Run: web hosting, servers, migrations. Sell: e-commerce, brand development, product strategy. Lead: team leadership, business strategy. Speak: English, Hindi, Bengali.">
+</picture>
+
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/tools-narrow.svg">
-  <img src="assets/tools.svg" width="100%" alt="Tools: JavaScript, PHP, Python, Java, Rust, HTML, CSS, MySQL, Flutter, WordPress, WooCommerce, Elementor, AWS, Linux">
+  <img src="assets/tools.svg" width="100%" alt="Languages: JavaScript, PHP, Python, Java, Rust, HTML, CSS. Servers: AWS, Linux. Apps: WordPress, WooCommerce, Elementor, Flutter. Tools: MySQL, Git, GitHub, GitHub Actions">
 </picture>
 
 ## Streak

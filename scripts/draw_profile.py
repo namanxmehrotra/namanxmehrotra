@@ -5,9 +5,17 @@ from style import *
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 IMPACT = [("3+ years", "building Nakhra Swag,", "a casual-wear brand"), ("3 brands", "with tech I lead: Medialix,", "Nakhra Swag, Ezee2Host"),
           ("7 phases", "shipped in the first", "Clientlix release"), ("2 AWS", "Educate certificates:", "compute, generative AI")]
-TOOLS = [("Languages", [("javascript", "JavaScript"), ("php", "PHP"), ("python", "Python"), ("java", "Java"), ("rust", "Rust"), ("html5", "HTML"), ("css3", "CSS")]),
-         ("Sites, shops and apps", [("wordpress", "WordPress"), ("woocommerce", "WooCommerce"), ("elementor", "Elementor"), ("flutter", "Flutter")]),
-         ("Data and servers", [("mysql", "MySQL"), ("amazonwebservices", "AWS"), ("linux", "Linux")])]
+# (logo file, name, tile colour, logo size as a share of the tile)
+INK = "#1B2D57"
+TOOLS = [("Languages", 0, [("javascript", "JavaScript", "#F0DB4F", 1), ("php", "PHP", "#777BB4", .7), ("python", "Python", INK, .64), ("java", "Java", "#F4F8FE", .74),
+                           ("rust", "Rust", "#A5371B", .66), ("html5", "HTML", "#E34F26", .6), ("css3", "CSS", "#0B4F85", .66)]),
+         ("Servers", 7, [("amazonwebservices", "AWS", "#232F3E", .7), ("linux", "Linux", INK, .72)]),
+         ("Apps", 0, [("wordpress", "WordPress", "#21759B", .64), ("woocommerce", "WooCommerce", "#F4F8FE", .74), ("elementor", "Elementor", "#92003B", .58), ("flutter", "Flutter", INK, .6)]),
+         ("Tools", 4, [("mysql", "MySQL", "#00618A", .72), ("git", "Git", "#F05032", .62), ("github", "GitHub", "#24292F", .66), ("githubactions", "Actions", "#2088FF", .62)])]
+PROMPT = "naman@kolkata:~$ "
+SKILLS = [("build", ["full-stack development", "web apps", "UI/UX"]), ("run", ["web hosting", "servers", "migrations"]),
+          ("sell", ["e-commerce", "brand development", "product strategy"]), ("lead", ["team leadership", "business strategy"]),
+          ("speak", ["English", "Hindi", "Bengali"])]
 WORK = [("site", "Web projects"), ("cart", "E-commerce systems"), ("server", "Hosting and cloud"), ("plan", "Technical planning"), ("tag", "Brand-led products")]
 QUOTE = ["Someone opens their business", "on this code every morning.", "Build it that way."]
 STOPS = [("Jan 2023", "Nakhra Swag", "Co-founded"), ("Mar 2023", "AWS Educate", "Compute"),
@@ -117,25 +125,79 @@ def logo(name, x, y, size):
 
 
 def tools(n):
-    """Real logos on light tiles. A lift passes along the tiles."""
-    size, gap, pad, cols = (84, 12, 24, 4) if n else (96, 14, 42, 7)
-    step, row = size + gap, size + 38
-    total = sum(len(g) for _, g in TOOLS)
-    b = (f"<style>.k{{animation:pr {total*.45:.1f}s ease-in-out infinite}}@keyframes pr{{0%,12%,100%{{transform:none}}5%{{transform:translateY(-8px)}}}}</style>")
-    i, y, col = 0, 28, 0
-    for g, (title, items) in enumerate(TOOLS):
-        x0 = pad + (4 * step if g == 2 and not n else 0)
+    """Real logos as app icons. A lift passes along the icons."""
+    size, step, pad, cols = (76, 96, 28, 4) if n else (68, 86, 42, 9)
+    row = size + 34
+    total = sum(len(g) for _, _, g in TOOLS)
+    b = f"<style>.k{{animation:pr {total*.4:.1f}s ease-in-out infinite}}@keyframes pr{{0%,12%,100%{{transform:none}}5%{{transform:translateY(-8px)}}}}</style>"
+    i, y = 0, 26
+    for title, col, items in TOOLS:
+        if not n and col == 0 and i:
+            y += 40 + row + 14
+        x0 = pad + (0 if n else col * step)
         b += t(x0, y + 18, title, 20, "#FFFFFF", "b")
-        for k, (file, name) in enumerate(items):
-            x, ty = x0 + k % cols * step, y + 34 + k // cols * row
-            ic = round(size * .6); off = (size - ic) / 2
-            b += (f'<g class="k" style="animation-delay:{i*.45:.2f}s"><rect x="{x}" y="{ty}" width="{size}" height="{size}" rx="16" fill="#F4F8FE"/>'
-                  + logo(file, x + off, ty + off, ic) + "</g>" + t(x + size / 2, ty + size + 21, name, 14.5 if not n else 13.5, PALE, "", "middle"))
+        for k, (file, name, bg, share) in enumerate(items):
+            x, ty = x0 + k % cols * step, y + 36 + k // cols * row
+            ic = round(size * share, 1); off = (size - ic) / 2
+            b += (f'<g class="k" style="animation-delay:{i*.4:.1f}s"><clipPath id="t{i}"><rect x="{x}" y="{ty}" width="{size}" height="{size}" rx="16"/></clipPath>'
+                  f'<g clip-path="url(#t{i})"><rect x="{x}" y="{ty}" width="{size}" height="{size}" fill="{bg}"/>' + logo(file, x + off, ty + off, ic)
+                  + "</g></g>" + t(x + size / 2, ty + size + 20, name, 13.5, PALE, "", "middle"))
             i += 1
-        if n or g != 1:
-            y += 34 + -(-len(items) // cols) * row + 18
-    w = 420 if n else 840; h = y - 8
-    return svg(w, h, f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/>' + b, "Tools: " + ", ".join(x for _, g in TOOLS for _, x in g))
+        if n:
+            y += 36 + -(-len(items) // cols) * row + 16
+    w = 420 if n else 840; h = y - 6 if n else y + 36 + row + 14
+    return svg(w, h, f'<rect width="{w}" height="{h}" rx="14" fill="{NIGHT}"/>' + b, "Tools: " + ", ".join(x[1] for _, _, g in TOOLS for x in g))
+
+
+def terminal(n):
+    """A command prompt that types two commands and prints the skills."""
+    w, fs, lh, x0 = (420, 13, 22, 18) if n else (840, 16.5, 28, 28)
+    cw = fs * .6
+    lines = [("cmd", "whoami"), ("out", "Naman Mehrotra")]
+    lines += [("out", r) for r in (["Technical Lead, Medialix", "Co-founder, Nakhra Swag"] if n else ["Technical Lead at Medialix, co-founder of Nakhra Swag"])]
+    lines += [("cmd", "cat skills.json"), ("out", "{")]
+    for i, (k, v) in enumerate(SKILLS):
+        end = "," if i < len(SKILLS) - 1 else ""
+        if n:
+            lines.append(("key", f'  "{k}": ['))
+            cur = "    "
+            for j, q in enumerate(v):
+                piece = f'"{q}"' + ("," if j < len(v) - 1 else "")
+                if len(cur) + len(piece) > 46:
+                    lines.append(("val", cur.rstrip())); cur = "    "
+                cur += piece + " "
+            lines += [("val", cur.rstrip()), ("key", "  ]" + end)]
+        else:
+            lines.append(("pair", (f'  "{k}": '.ljust(12), "[" + ", ".join(f'"{q}"' for q in v) + "]" + end)))
+    lines += [("out", "}"), ("cmd", "")]
+    bar = 40; h = round(bar + 22 + len(lines) * lh + 10)
+    tx = lambda x, y, s, col: f'<text class="m" xml:space="preserve" x="{x:.1f}" y="{y:.1f}" font-size="{fs}" fill="{col}">' + s.replace("&", "&amp;").replace("<", "&lt;") + "</text>"
+    b = (f'<clipPath id="w"><rect width="{w}" height="{h}" rx="14"/></clipPath><style>.o{{animation:ap .01s linear backwards}}@keyframes ap{{from{{opacity:0}}}}'
+         ".cv{animation-name:ty;animation-fill-mode:backwards}@keyframes ty{from{transform:none}}.cu{animation:cu 1.1s steps(1) infinite}@keyframes cu{50%{opacity:0}}</style>"
+         f'<g clip-path="url(#w)"><rect width="{w}" height="{h}" fill="#06102A"/>')
+    clock, typed = .5, ""
+    for i, (kind, s) in enumerate(lines):
+        y = bar + 22 + i * lh + fs * .7
+        g = lambda body: f'<g class="o" style="animation-delay:{clock:.2f}s">{body}</g>'
+        if kind == "cmd":
+            px = x0 + len(PROMPT) * cw
+            b += g(tx(x0, y, PROMPT, SKY) + (tx(px, y, s, "#FFFFFF") if s else f'<rect class="cu" x="{px:.1f}" y="{y-fs*.82:.1f}" width="{cw:.1f}" height="{fs*1.1:.1f}" fill="{LAMP}"/>'))
+            if s:
+                dur = len(s) * .09; clock += .5
+                b += (f'<rect class="cv" style="transform:translateX({len(s)*cw:.1f}px);animation-duration:{dur:.2f}s;animation-delay:{clock:.2f}s;animation-timing-function:steps({len(s)})" '
+                      f'x="{px:.1f}" y="{y-fs:.1f}" width="{w}" height="{fs*1.5:.1f}" fill="#06102A"/>')
+                clock += dur + .3
+        else:
+            if kind == "pair":
+                b += g(tx(x0, y, s[0], LAMP) + tx(x0 + len(s[0]) * cw, y, s[1], PALE))
+            else:
+                b += g(tx(x0, y, s, LAMP if kind == "key" else PALE))
+            clock += .16
+            if lines[i + 1][0] == "cmd":
+                clock += .5
+    b += f'<rect width="{w}" height="{bar}" fill="{DEEP}"/>' + "".join(f'<circle cx="{24+j*22}" cy="{bar/2}" r="6.5" fill="{c}"/>' for j, c in enumerate((BLUE, SKY, LAMP)))
+    b += t(w / 2, 26, "naman: skills", 16, PALE, "", "middle") + "</g>"
+    return svg(w, h, b, "Command prompt. Skills: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in SKILLS), mono=True)
 
 
 def icon(kind):
@@ -233,5 +295,5 @@ def timeline(n):
     return svg(w, h, b, lab.replace("&", "and"))
 
 
-for name, fn in dict(header=header, tools=tools, impact=impact, timeline=timeline, board=board, quote=quote).items():
+for name, fn in dict(header=header, terminal=terminal, tools=tools, impact=impact, timeline=timeline, board=board, quote=quote).items():
     save(OUT, name, fn)
